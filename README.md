@@ -1,44 +1,32 @@
-# J.A.R.V.I.S. v5.0 — Smart Assistant
+# J.A.R.V.I.S. v5.0 + SLCP
 
-A mobile-friendly personal assistant dashboard with AI chat (optional), voice input/output where supported, tasks, notes, reminders, routines, a focus timer, backup/restore, and an installable offline app shell.
+SLCP is the mathematics workspace built into JARVIS. It includes:
+- Statistics: count, sum, mean, median, mode, range, population and sample standard deviation
+- Linear equations: solve `ax + b = c` and graph `y = mx + k`
+- Calculus: polynomial derivatives and definite integrals
+- Probability: equally likely outcomes, fraction, decimal, percentage and complement
+- Five short practice questions with explanations
+- Learning-level selector: foundations, school, senior secondary, college and advanced
 
-## Run on a computer
+## Project structure
+- `server.js` — Express backend and private AI API connection
+- `public/index.html` — JARVIS dashboard and SLCP module
+- `.env.example` — placeholder configuration only
 
-Requires Node.js 18 or newer.
+## Run
+Requires Node.js 18+.
+1. `npm install`
+2. Copy `.env.example` to `.env`
+3. Add your private API key and an available model to `.env`
+4. `npm start`
+5. Open `http://localhost:3000`
 
-1. Extract the ZIP and open a terminal in the `JARVIS_v5` folder.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env`.
-4. Add your private API key and a model available to your API project:
+For hosted deployment, set the start command to `npm start`, use the repository root as the service root, and configure `OPENAI_API_KEY` and `OPENAI_MODEL` as private environment variables in the hosting dashboard.
 
-   ```env
-   OPENAI_API_KEY=your_private_key_here
-   OPENAI_MODEL=your_available_model_name
-   PORT=3000
-   ```
+**Security:** Never upload `.env` or put an API key in browser code, GitHub, screenshots, or messages. Ask a parent or guardian before enabling paid API usage.
 
-5. Run `npm start`.
-6. Open `http://localhost:3000`.
+## SLCP scope
+This is a learning calculator, not a full computer algebra system. The calculus panel supports polynomial expressions with whole-number powers up to 20. The probability calculator assumes equally likely outcomes. Verify important academic work and use the lesson level appropriate to your course.
 
-AI is optional: without the API settings, the local tools still work. API usage may cost money; ask a parent or guardian before enabling paid API access.
-
-## Use on Android
-
-The server must run on a computer or hosting service that your phone can reach. Open that server's HTTPS address in Chrome. For local network testing, both devices need to be on the same Wi-Fi and you can use the computer's local IP with port 3000. Do not expose the server publicly without appropriate hosting security. Install may appear in Chrome's menu when served over HTTPS (or localhost).
-
-## v5.0 updates
-
-- Fixed the project layout: the web app now lives in `public/`, matching the Express static server.
-- Migrates existing v4 browser data into v5 storage keys the first time it loads; v4 data is left intact.
-- Export and import JSON backups for tasks, notes, reminders and preferences.
-- Browser notification permission option for reminders, with an alert fallback.
-- PWA manifest, app icon and service worker for caching the app shell offline.
-- Server response hardening, request-size limit, input validation and a simple per-IP chat rate limit.
-
-## Important limits and privacy
-
-- AI chat sends the recent conversation to your server and configured AI provider. Keep the API key in the server `.env` only; never place it in browser code, GitHub, screenshots or messages.
-- Reminders are checked while the page is open. Browser notifications do not turn this into a guaranteed Android background alarm service.
-- The webpage cannot control Android settings, read private phone data, or silently perform device actions.
-- Tasks, notes, reminders, preferences and recent chat are stored in browser local storage on that device. Do not save passwords, OTPs, payment details or sensitive personal information.
-- Offline caching covers the app shell, not AI chat or every external service.
+## Privacy and limitations
+JARVIS stores tasks, notes, reminders, preferences and recent chat in browser local storage. Reminders only alert while the page is open. The webpage cannot control Android settings or run background actions. If AI is enabled, chat messages are sent to your configured server and AI provider.

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06101e"><meta name="description" content="JARVIS personal smart assistant"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest">
-<title>J.A.R.V.I.S. v5.0 — Smart Assistant</title>
+<meta name="theme-color" content="#06101e">
+<title>J.A.R.V.I.S. v5.0 — SLCP Mathematics</title>
 <style>
 :root{--bg:#06101e;--panel:#0b1d30;--line:#23516b;--cyan:#69e8ff;--blue:#438dff;--text:#eaf8ff;--muted:#9ab5c9;--green:#72efc1;--red:#ff879b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#164b68,#0a1b31 38%,var(--bg) 78%);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh}
@@ -20,16 +20,124 @@ h2{font-size:11px;letter-spacing:2px;color:var(--cyan);margin:0 0 12px;text-tran
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 @media(max-width:720px){.hero,.layout{grid-template-columns:1fr}.hero-copy{min-height:160px}.holo-panel{min-height:185px}.stats{grid-template-columns:repeat(3,1fr)}header{align-items:flex-start}.pill{white-space:normal;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* SLCP mathematics workspace */
+.slcp-intro{color:var(--muted);font-size:13px}
+.slcp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.slcp-tabs button{padding:10px 5px;font-size:12px}
+.slcp-tabs button.active{background:linear-gradient(120deg,#08718a,#1558a1);border-color:var(--cyan)}
+.slcp-pane{display:none}.slcp-pane.active{display:block}
+.slcp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.slcp-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.slcp-field input,.slcp-field select{width:100%}
+.slcp-result{white-space:pre-wrap;background:#061421;border:1px solid #24506a;border-radius:12px;padding:12px;margin-top:10px;min-height:44px;font-size:14px;overflow-wrap:anywhere}
+.slcp-note{font-size:11px;color:var(--muted);margin-top:8px}
+.slcp-graph{width:100%;height:auto;background:#061421;border:1px solid #24506a;border-radius:12px;margin-top:10px}
+.slcp-quiz{border:1px solid #24506a;border-radius:12px;padding:12px;margin-top:12px}
+.slcp-quiz button{margin:4px 4px 0 0}
+@media(max-width:520px){.slcp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.slcp-grid{grid-template-columns:1fr}}
+
 </style></head>
 <body><main>
-<header><div class="brand"><div class="orb">J</div><div><h1>J.A.R.V.I.S.</h1><div class="sub">PERSONAL SMART ASSISTANT · VERSION 5.0</div></div></div><span class="pill" id="connection">CHECKING SERVER…</span></header>
+<header><div class="brand"><div class="orb">J</div><div><h1>J.A.R.V.I.S.</h1><div class="sub">PERSONAL SMART ASSISTANT · VERSION 5.0 + SLCP</div></div></div><span class="pill" id="connection">CHECKING SERVER…</span></header>
 <section class="hero">
  <div class="panel hero-copy"><div class="sub">SYSTEM ONLINE · SMART AUTOMATION EDITION</div><h2>Your assistant.<br>More organized.</h2><p>Chat, use voice where supported, organize tasks and notes, create routines, and set reminders that alert while this page is open.</p><div class="row"><button class="primary" id="focusChat">Open assistant</button><button id="helpBtn">Help & commands</button></div></div>
  <div class="panel holo-panel"><div class="ring"></div><div class="face" id="face"><div class="eyes"><i class="eye"></i><i class="eye"></i></div><div class="mouth"></div></div><div class="face-label" id="faceLabel">JARVIS · STANDBY</div></div>
 </section>
+
+<section class="panel" id="slcp">
+  <h2>SLCP · Mathematics Workspace</h2>
+  <p class="slcp-intro">A mathematics workspace inside JARVIS: Statistics, Linear Equations, Calculus and Probability — from foundations to advanced topics.</p>
+  <div class="slcp-grid">
+    <label class="slcp-field">Learning level
+      <select id="slcpLevel">
+        <option value="foundation">Foundations · beginner</option>
+        <option value="school" selected>School · Classes 6–10</option>
+        <option value="senior">Senior secondary · Classes 11–12</option>
+        <option value="college">College</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </label>
+    <label class="slcp-field">Learning mode
+      <select id="slcpMode">
+        <option value="learn">Learn with explanations</option>
+        <option value="practice">Practice</option>
+        <option value="solve">Solve a problem</option>
+      </select>
+    </label>
+  </div>
+  <div class="slcp-tabs" role="tablist" aria-label="Mathematics topics">
+    <button class="active" data-slcp-tab="stats">📊 Statistics</button>
+    <button data-slcp-tab="linear">📈 Linear equations</button>
+    <button data-slcp-tab="calculus">∫ Calculus</button>
+    <button data-slcp-tab="probability">🎲 Probability</button>
+  </div>
+
+  <div class="slcp-pane active" id="slcp-stats">
+    <p class="small">Enter numbers separated by commas. SLCP calculates count, sum, mean, median, mode, range and standard deviation.</p>
+    <label class="slcp-field">Dataset
+      <input id="statsData" value="4, 6, 6, 8, 10, 12" placeholder="Example: 4, 6, 6, 8, 10">
+    </label>
+    <div class="row"><button class="primary" id="statsCalc">Calculate statistics</button><button id="statsExample">Load example</button></div>
+    <div class="slcp-result" id="statsResult" aria-live="polite">Your statistical results will appear here.</div>
+    <div class="slcp-note">Standard deviation is shown for both population and sample. Mode lists all values tied for highest frequency.</div>
+  </div>
+
+  <div class="slcp-pane" id="slcp-linear">
+    <p class="small">Solve an equation in the form <strong>ax + b = c</strong>, or graph a straight line in the form <strong>y = mx + k</strong>.</p>
+    <div class="slcp-grid">
+      <label class="slcp-field">Coefficient a<input id="linA" type="number" step="any" value="2"></label>
+      <label class="slcp-field">Constant b<input id="linB" type="number" step="any" value="3"></label>
+      <label class="slcp-field">Right side c<input id="linC" type="number" step="any" value="11"></label>
+    </div>
+    <div class="row"><button class="primary" id="linearSolve">Solve ax + b = c</button></div>
+    <div class="slcp-result" id="linearResult" aria-live="polite">Enter coefficients and solve.</div>
+    <div class="slcp-grid" style="margin-top:12px">
+      <label class="slcp-field">Graph slope m<input id="graphM" type="number" step="any" value="2"></label>
+      <label class="slcp-field">Graph intercept k<input id="graphK" type="number" step="any" value="1"></label>
+    </div>
+    <button id="drawLine">Draw y = mx + k</button>
+    <svg id="linearGraph" class="slcp-graph" viewBox="0 0 320 220" role="img" aria-label="Graph of a straight line"></svg>
+  </div>
+
+  <div class="slcp-pane" id="slcp-calculus">
+    <p class="small">Polynomial calculus tool. Enter expressions such as <strong>3x^2 - 2x + 5</strong>. Supports polynomial derivatives and definite integrals.</p>
+    <label class="slcp-field">Polynomial f(x)<input id="polyInput" value="3x^2 - 2x + 5" placeholder="Example: 3x^2 - 2x + 5"></label>
+    <div class="slcp-grid" style="margin-top:9px">
+      <label class="slcp-field">Evaluate at x<input id="polyX" type="number" step="any" value="2"></label>
+      <label class="slcp-field">Integral lower bound<input id="intA" type="number" step="any" value="0"></label>
+      <label class="slcp-field">Integral upper bound<input id="intB" type="number" step="any" value="2"></label>
+    </div>
+    <div class="row"><button class="primary" id="differentiate">Differentiate</button><button id="integrate">Definite integral</button></div>
+    <div class="slcp-result" id="calculusResult" aria-live="polite">Derivative and integral results will appear here.</div>
+    <div class="slcp-note">This version handles polynomial expressions only; it is not a complete symbolic algebra system.</div>
+  </div>
+
+  <div class="slcp-pane" id="slcp-probability">
+    <p class="small">For equally likely outcomes, calculate the probability of an event from favourable and total outcomes.</p>
+    <div class="slcp-grid">
+      <label class="slcp-field">Favourable outcomes<input id="probFav" type="number" min="0" step="1" value="1"></label>
+      <label class="slcp-field">Total possible outcomes<input id="probTotal" type="number" min="1" step="1" value="6"></label>
+    </div>
+    <div class="row"><button class="primary" id="probCalc">Calculate probability</button><button id="probExample">Dice example</button></div>
+    <div class="slcp-result" id="probResult" aria-live="polite">Probability results will appear here.</div>
+    <div class="slcp-note">Formula: P(E) = favourable outcomes ÷ total equally likely outcomes. The complement is 1 − P(E).</div>
+  </div>
+
+  <div class="slcp-quiz">
+    <strong>Quick practice</strong>
+    <p class="small" id="quizQuestion">A fair die is rolled. What is the probability of rolling an even number?</p>
+    <div id="quizChoices">
+      <button data-answer="1/6">1/6</button><button data-answer="1/3">1/3</button><button data-answer="1/2">1/2</button><button data-answer="2/3">2/3</button>
+    </div>
+    <div class="small" id="quizFeedback" aria-live="polite">Choose an answer to check your understanding.</div>
+    <button id="nextQuiz" style="margin-top:8px">Next question</button>
+  </div>
+</section>
+
 <section class="panel"><h2>System overview</h2><div class="stats"><div class="stat"><b class="clock" id="clock">--:--</b><span id="date">DATE</span></div><div class="stat"><b id="taskCount">0</b><span>OPEN TASKS</span></div><div class="stat"><b id="reminderCount">0</b><span>REMINDERS</span></div></div></section>
 <div class="layout">
- <section class="panel" id="assistant"><h2>Smart assistant</h2><div class="chat" id="chat" aria-live="polite"><div class="msg bot">JARVIS v5.0 is ready. Ask a question or type “help”.</div></div><div class="row"><input id="entry" placeholder="Ask JARVIS or type a command…" autocomplete="off"><button class="primary" id="send">Send</button></div><div class="row"><button id="listen">🎙 Voice input</button><button id="speak">🔊 Speak reply</button><button id="stopSpeech">Stop</button></div><p class="small status" id="voiceStatus">Voice input depends on browser support and microphone permission. HTTPS is usually required.</p></section>
+ <section class="panel" id="assistant"><h2>Smart assistant</h2><div class="chat" id="chat" aria-live="polite"><div class="msg bot">JARVIS v5.0 with SLCP is ready. Ask a question or type “help”.</div></div><div class="row"><input id="entry" placeholder="Ask JARVIS or type a command…" autocomplete="off"><button class="primary" id="send">Send</button></div><div class="row"><button id="listen">🎙 Voice input</button><button id="speak">🔊 Speak reply</button><button id="stopSpeech">Stop</button></div><p class="small status" id="voiceStatus">Voice input depends on browser support and microphone permission. HTTPS is usually required.</p></section>
  <section class="panel"><h2>Quick actions</h2><div class="grid"><button data-q="What time is it?">🕒 Time</button><button data-q="What is today's date?">📅 Date</button><button data-q="Help">❔ Help</button><button data-q="Show my tasks">✅ Tasks</button><button data-q="Show my notes">📝 Notes</button><button data-q="Tell me a joke">✨ Joke</button></div><h2 style="margin-top:18px">Focus timer</h2><div class="clock" id="timerDisplay">25:00</div><div class="row"><button class="primary" id="timerStart">Start</button><button id="timerPause">Pause</button><button id="timerReset">Reset</button></div><p class="small">Timer runs only while this page is open. It does not send background notifications.</p></section>
 </div>
 <div class="layout">
@@ -42,16 +150,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 </div>
 <section class="panel"><h2>Saved preferences</h2><div class="row"><input id="memoryInput" placeholder="A harmless preference…"><button class="primary" id="addMemory">Save</button></div><div class="list" id="memories">No preferences saved.</div><p class="small">Stored only in this browser. Do not save passwords, contact details or sensitive information.</p></section>
 <section class="panel"><h2>Useful links</h2><div class="grid"><button data-url="https://www.google.com/">Google</button><button data-url="https://www.youtube.com/">YouTube</button><button data-url="https://www.wikipedia.org/">Wikipedia</button><button data-url="https://chatgpt.com/">ChatGPT</button></div></section>
-<section class="panel"><h2>Backup & notifications</h2><p class="small">Export a backup of your tasks, notes, reminders and preferences, or restore a backup on this device.</p><div class="row"><button class="primary" id="exportData">Export backup</button><button id="importData">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><div class="row"><button id="enableNotifications">Enable reminder notifications</button><span class="small" id="notificationStatus">Browser permission not checked.</span></div><p class="small">Notifications require browser permission. They work only while this app is open; they are not guaranteed background alarms.</p></section>
 <section class="panel"><h2>Privacy & setup</h2><p class="small">Tasks, notes, reminders, preferences and recent chat are saved in this browser on this device. If AI is enabled, chat messages are sent to your configured server and AI provider. Keep API keys on the server only. API use may cost money; get a parent or guardian's help before enabling paid access. JARVIS cannot control Android settings or run background actions from a webpage.</p></section>
-<footer>J.A.R.V.I.S. v4.0 · Smart Automation Edition · Keep API keys private</footer>
+<footer>J.A.R.V.I.S. v5.0 · SLCP Mathematics Edition · Keep API keys private</footer>
 </main>
 <script>
-const $=s=>document.querySelector(s), K={tasks:'jv5_tasks',notes:'jv5_notes',reminders:'jv5_reminders',memory:'jv5_memory',chat:'jv5_chat'};
-// Migrate v4 browser data once, without deleting the original entries.
-for(const [oldKey,newKey] of [['jv4_tasks',K.tasks],['jv4_notes',K.notes],['jv4_reminders',K.reminders],['jv4_memory',K.memory],['jv4_chat',K.chat]]){if(!localStorage.getItem(newKey)&&localStorage.getItem(oldKey))localStorage.setItem(newKey,localStorage.getItem(oldKey));}
+const $=s=>document.querySelector(s), K={tasks:'jv4_tasks',notes:'jv4_notes',reminders:'jv4_reminders',memory:'jv4_memory',chat:'jv4_chat'};
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
-let tasks=read(K.tasks,[]),notes=read(K.notes,[]),reminders=read(K.reminders,[]),mem=read(K.memory,[]),history=read(K.chat,[]),lastReply='JARVIS v5.0 is ready.',busy=false;
+let tasks=read(K.tasks,[]),notes=read(K.notes,[]),reminders=read(K.reminders,[]),mem=read(K.memory,[]),history=read(K.chat,[]),lastReply='JARVIS v5.0 with SLCP is ready.',busy=false;
 const chat=$('#chat');
 function save(){for(const [k,v] of [[K.tasks,tasks],[K.notes,notes],[K.reminders,reminders],[K.memory,mem],[K.chat,history.slice(-50)]])localStorage.setItem(k,JSON.stringify(v))}
 function message(t,role='assistant',keep=true){const e=document.createElement('div');e.className='msg '+(role==='user'?'user':'bot');e.textContent=t;chat.append(e);chat.scrollTop=chat.scrollHeight;if(keep){history.push({role,content:t});history=history.slice(-50);localStorage.setItem(K.chat,JSON.stringify(history))}}
@@ -61,7 +166,7 @@ function render(){drawList('#tasks',tasks,'No tasks yet.','task');drawList('#not
 function addTask(v){v=v.trim();if(v){tasks.push({text:v,done:false});save();render();$('#taskInput').value=''}}
 function addNote(v){v=v.trim();if(v){notes.push(v);save();render();$('#noteInput').value=''}}
 function addMemory(v){v=v.trim();if(!v)return;if(/password|passcode|otp|bank|credit card|address|phone number|medical|diagnos/i.test(v)){alert('Please do not save passwords, contact details or sensitive information.');return}mem.push(v);save();render();$('#memoryInput').value=''}
-function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([],{month:'short',day:'numeric'});for(const r of reminders){if(!r.done&&new Date(r.at)<=d){r.done=true;if('Notification'in window&&Notification.permission==='granted'){new Notification('JARVIS reminder',{body:r.text,icon:'/icon.svg'})}else{alert('JARVIS reminder: '+r.text)}}}reminders=reminders.filter(r=>!r.done);save();render()}
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([],{month:'short',day:'numeric'});for(const r of reminders){if(!r.done&&new Date(r.at)<=d){r.done=true;alert('JARVIS reminder: '+r.text)}}reminders=reminders.filter(r=>!r.done);save();render()}
 setInterval(tick,1000);tick();
 function local(q){const l=q.toLowerCase().trim();
 if(['help','commands','show commands'].includes(l))return 'I can answer through the connected AI service when configured. Local commands:\n• “what time is it?” / “what is today’s date?”\n• “add task: finish homework” / “show my tasks”\n• “make a note: project idea” / “show my notes”\n• “remember my favourite subject is science” / “show my memory”\n• “calculate 12 * (3 + 2)”\n• Use the Reminders panel to schedule an alert while this page is open.\n• Tap a routine for Study, Break, Organize or Daily Check-in.';
@@ -95,12 +200,86 @@ $('#timerStart').onclick=()=>{if(timerId)return;timerId=setInterval(()=>{timerRe
 $('#timerPause').onclick=()=>{clearInterval(timerId);timerId=null};$('#timerReset').onclick=()=>{clearInterval(timerId);timerId=null;timerRemaining=1500;updateTimer()};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('#listen').onclick=()=>{if(!SR){$('#voiceStatus').textContent='Speech recognition is unavailable in this browser. Try your Android keyboard microphone.';return}try{const r=new SR();r.lang='en-IN';r.onstart=()=>{setFace('listening','JARVIS · LISTENING');$('#voiceStatus').textContent='Listening…'};r.onresult=e=>{$('#entry').value=e.results[0][0].transcript;$('#voiceStatus').textContent='Speech captured. Tap Send.';setFace()};r.onerror=e=>{$('#voiceStatus').textContent='Voice input error: '+e.error+'. Check microphone permission.';setFace()};r.onend=()=>setFace();r.start()}catch(e){$('#voiceStatus').textContent='Could not start microphone. Check permissions.'}};
 $('#speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('Speech output is not supported here.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.onstart=()=>setFace('speaking','JARVIS · SPEAKING');u.onend=()=>setFace();speechSynthesis.speak(u)};$('#stopSpeech').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();setFace()};
-async function health(){try{const r=await fetch('/api/health');const d=await r.json();$('#connection').textContent=d.aiConfigured?'AI SERVER READY · V5':'LOCAL MODE · AI NOT CONFIGURED'}catch{$('#connection').textContent='LOCAL FILE MODE'}}
-// Backup export/import: JSON stays on the user's device unless they choose to share it.
-$('#exportData').onclick=()=>{const backup={app:'JARVIS',version:5,exportedAt:new Date().toISOString(),tasks,notes,reminders,mem};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='jarvis-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)};
-$('#importData').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.notes)||!Array.isArray(d.reminders)||!Array.isArray(d.mem))throw Error('This file is not a valid JARVIS backup.');if(!confirm('Replace the current tasks, notes, reminders and preferences with this backup?'))return;tasks=d.tasks;notes=d.notes;reminders=d.reminders;mem=d.mem;save();render();alert('Backup restored.')}catch(err){alert(err.message||'Could not read this backup.')}finally{e.target.value=''}};
-function updateNotificationStatus(){const el=$('#notificationStatus');if(!('Notification'in window)){el.textContent='Notifications are not supported by this browser.';return}el.textContent='Permission: '+Notification.permission;}
-$('#enableNotifications').onclick=async()=>{if(!('Notification'in window)){updateNotificationStatus();return}try{await Notification.requestPermission();updateNotificationStatus()}catch{ $('#notificationStatus').textContent='Could not request notification permission.' }};updateNotificationStatus();
-if('serviceWorker'in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+async function health(){try{const r=await fetch('/api/health');const d=await r.json();$('#connection').textContent=d.aiConfigured?'AI SERVER READY':'LOCAL MODE · AI NOT CONFIGURED'}catch{$('#connection').textContent='LOCAL FILE MODE'}}
 health();render();if(history.length){chat.replaceChildren();history.forEach(m=>{const e=document.createElement('div');e.className='msg '+(m.role==='user'?'user':'bot');e.textContent=m.content;chat.append(e)})}
-</script></body></html>
+
+// SLCP mathematics workspace — local calculations, no eval() or remote code.
+const slcp=$=>document.querySelector($);
+document.querySelectorAll('[data-slcp-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-slcp-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.slcp-pane').forEach(p=>p.classList.toggle('active',p.id==='slcp-'+btn.dataset.slcpTab));
+}));
+slcp('#slcpLevel').addEventListener('change',e=>{
+  const labels={foundation:'Foundations selected: start with number sense, averages, simple equations and basic chance.',school:'School level selected: practise data handling, linear equations, introductory rates of change and probability.',senior:'Senior secondary selected: extend to distributions, simultaneous equations, limits, derivatives, integrals and conditional probability.',college:'College selected: use formal definitions, proof-oriented methods and deeper applications.',advanced:'Advanced selected: use this as a calculator workspace alongside rigorous study of theory and proofs.'};
+  slcp('#quizFeedback').textContent=labels[e.target.value];
+});
+const fmt=n=>Number.isFinite(n)?Number(n.toPrecision(10)).toString():'Not finite';
+slcp('#statsCalc').onclick=()=>{
+  const raw=slcp('#statsData').value.trim(),a=raw.split(/[,\s]+/).filter(Boolean).map(Number);
+  if(!a.length||a.some(x=>!Number.isFinite(x))){slcp('#statsResult').textContent='Please enter valid numbers separated by commas.';return}
+  const sorted=[...a].sort((x,y)=>x-y),sum=a.reduce((x,y)=>x+y,0),mean=sum/a.length,mid=Math.floor(a.length/2),median=a.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+  const freq=new Map();a.forEach(x=>freq.set(x,(freq.get(x)||0)+1));const maxF=Math.max(...freq.values()),modes=[...freq].filter(([v,n])=>n===maxF&&maxF>1).map(([v])=>v);
+  const pop=Math.sqrt(a.reduce((z,x)=>z+(x-mean)**2,0)/a.length),sample=a.length>1?Math.sqrt(a.reduce((z,x)=>z+(x-mean)**2,0)/(a.length-1)):null;
+  slcp('#statsResult').textContent=`Count: ${a.length}\nSum: ${fmt(sum)}\nMean: ${fmt(mean)}\nMedian: ${fmt(median)}\nMode: ${modes.length?modes.map(fmt).join(', '):'No repeated mode'}\nMinimum: ${fmt(sorted[0])}\nMaximum: ${fmt(sorted.at(-1))}\nRange: ${fmt(sorted.at(-1)-sorted[0])}\nPopulation standard deviation: ${fmt(pop)}\nSample standard deviation: ${sample===null?'Not defined for one value':fmt(sample)}`;
+};
+slcp('#statsExample').onclick=()=>{slcp('#statsData').value='4, 6, 6, 8, 10, 12';slcp('#statsCalc').click()};
+slcp('#linearSolve').onclick=()=>{
+  const a=Number(slcp('#linA').value),b=Number(slcp('#linB').value),c=Number(slcp('#linC').value);
+  if(![a,b,c].every(Number.isFinite)){slcp('#linearResult').textContent='Enter valid coefficients.';return}
+  if(a===0){slcp('#linearResult').textContent=b===c?'Every value of x is a solution (identity).':'No solution: the equation is inconsistent.';return}
+  const x=(c-b)/a;slcp('#linearResult').textContent=`${fmt(a)}x + (${fmt(b)}) = ${fmt(c)}\n${fmt(a)}x = ${fmt(c-b)}\nx = ${fmt(x)}\nCheck: left side = ${fmt(a*x+b)}`;
+};
+slcp('#drawLine').onclick=()=>{
+  const m=Number(slcp('#graphM').value),k=Number(slcp('#graphK').value),svg=slcp('#linearGraph');
+  if(!Number.isFinite(m)||!Number.isFinite(k)){svg.innerHTML='<text x="10" y="25" fill="#ff879b">Enter valid values.</text>';return}
+  const X=x=>160+x*18,Y=y=>110-y*18;let out='';
+  for(let x=-8;x<=8;x++)out+=`<line x1="${X(x)}" y1="8" x2="${X(x)}" y2="212" stroke="#173b50" stroke-width="1"/>`;
+  for(let y=-5;y<=5;y++)out+=`<line x1="8" y1="${Y(y)}" x2="312" y2="${Y(y)}" stroke="#173b50" stroke-width="1"/>`;
+  out+=`<line x1="8" y1="110" x2="312" y2="110" stroke="#83b8ce"/><line x1="160" y1="8" x2="160" y2="212" stroke="#83b8ce"/>`;
+  const y1=m*(-8)+k,y2=m*8+k;out+=`<line x1="${X(-8)}" y1="${Y(y1)}" x2="${X(8)}" y2="${Y(y2)}" stroke="#69e8ff" stroke-width="3"/>`;
+  out+=`<text x="12" y="18" fill="#9ab5c9" font-size="9">y = ${fmt(m)}x + ${fmt(k)}</text><text x="296" y="105" fill="#9ab5c9" font-size="9">x</text><text x="166" y="14" fill="#9ab5c9" font-size="9">y</text>`;
+  svg.innerHTML=out;
+};
+function parsePoly(src){
+  const s=src.replace(/\s+/g,'').replace(/−/g,'-');if(!s||s.length>160)throw Error('Enter a polynomial such as 3x^2 - 2x + 5.');
+  const terms=s.match(/[+-]?[^+-]+/g);if(!terms)throw Error('Could not read the polynomial.');
+  const coeff=new Map();
+  for(const t of terms){let m=t.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)?)x(?:\^(\d+))?$/i);
+    if(m){let c=m[1];if(c===''||c==='+')c='1';if(c==='-')c='-1';const p=m[2]?Number(m[2]):1;coeff.set(p,(coeff.get(p)||0)+Number(c))}
+    else if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)){coeff.set(0,(coeff.get(0)||0)+Number(t))}
+    else throw Error('Use polynomial terms like 3x^2, -2x and 5. Powers must be whole numbers from 0 to 20.');
+  }
+  for(const p of coeff.keys())if(p>20)throw Error('For this learning tool, use powers from 0 to 20.');
+  return coeff;
+}
+function polyText(c){const ps=[...c.keys()].filter(p=>Math.abs(c.get(p))>1e-12).sort((a,b)=>b-a);if(!ps.length)return '0';return ps.map((p,i)=>{const v=c.get(p),sign=v<0?' − ':' + ',abs=Math.abs(v),term=p===0?fmt(abs):`${abs===1?'':fmt(abs)}x${p===1?'':'^'+p}`;return (i===0?(v<0?'-':'') :sign)+term}).join('')}
+function evalPoly(c,x){let sum=0;for(const [p,v] of c)sum+=v*x**p;return sum}
+slcp('#differentiate').onclick=()=>{
+  try{const c=parsePoly(slcp('#polyInput').value),d=new Map();for(const [p,v] of c)if(p>0)d.set(p-1,v*p);const x=Number(slcp('#polyX').value);if(!Number.isFinite(x))throw Error('Enter a valid x value.');slcp('#calculusResult').textContent=`f(x) = ${polyText(c)}\nf′(x) = ${polyText(d)}\nf′(${fmt(x)}) = ${fmt(evalPoly(d,x))}`;}
+  catch(e){slcp('#calculusResult').textContent=e.message}
+};
+slcp('#integrate').onclick=()=>{
+  try{const c=parsePoly(slcp('#polyInput').value),a=Number(slcp('#intA').value),b=Number(slcp('#intB').value);if(!Number.isFinite(a)||!Number.isFinite(b))throw Error('Enter valid integration bounds.');const anti=new Map();for(const [p,v] of c)anti.set(p+1,v/(p+1));const F=x=>evalPoly(anti,x);slcp('#calculusResult').textContent=`An antiderivative F(x) = ${polyText(anti)} + C\n∫ from ${fmt(a)} to ${fmt(b)} f(x) dx = F(${fmt(b)}) − F(${fmt(a)}) = ${fmt(F(b)-F(a))}`;}
+  catch(e){slcp('#calculusResult').textContent=e.message}
+};
+slcp('#probCalc').onclick=()=>{
+  const f=Number(slcp('#probFav').value),t=Number(slcp('#probTotal').value);
+  if(!Number.isInteger(f)||!Number.isInteger(t)||t<=0||f<0||f>t){slcp('#probResult').textContent='Use whole numbers with 0 ≤ favourable outcomes ≤ total outcomes, and total greater than 0.';return}
+  const gcd=(a,b)=>b?gcd(b,a%b):a||1,g=gcd(f,t),p=f/t;
+  slcp('#probResult').textContent=`P(E) = ${f}/${t} = ${f/g}/${t/g}\nDecimal: ${fmt(p)}\nPercentage: ${fmt(p*100)}%\nComplement P(not E): ${fmt(1-p)}`;
+};
+slcp('#probExample').onclick=()=>{slcp('#probFav').value=3;slcp('#probTotal').value=6;slcp('#probCalc').click()};
+const quizzes=[
+ {q:'A fair die is rolled. What is the probability of rolling an even number?',a:['1/6','1/3','1/2','2/3'],c:'1/2',why:'There are 3 even outcomes (2, 4, 6) among 6 equally likely outcomes: 3/6 = 1/2.'},
+ {q:'Find the mean of 2, 4, 6 and 8.',a:['4','5','6','20'],c:'5',why:'Mean = (2 + 4 + 6 + 8) ÷ 4 = 5.'},
+ {q:'Solve 3x + 2 = 14.',a:['2','3','4','6'],c:'4',why:'Subtract 2: 3x = 12. Divide by 3: x = 4.'},
+ {q:'What is the derivative of x^2?',a:['x','2x','2','x^3'],c:'2x',why:'Using the power rule d(x^n)/dx = nx^(n−1), the derivative is 2x.'},
+ {q:'A coin is tossed once. What is the probability of tails?',a:['0','1/4','1/2','1'],c:'1/2',why:'There are two equally likely outcomes, heads and tails. One is tails, so the probability is 1/2.'}
+];
+let quizIndex=0;
+function showQuiz(){const q=quizzes[quizIndex];slcp('#quizQuestion').textContent=q.q;slcp('#quizChoices').replaceChildren();q.a.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{slcp('#quizFeedback').textContent=(a===q.c?'Correct! ':'Not quite. ')+q.why;};slcp('#quizChoices').append(b)});slcp('#quizFeedback').textContent='Choose an answer to check your understanding.'}
+slcp('#nextQuiz').onclick=()=>{quizIndex=(quizIndex+1)%quizzes.length;showQuiz()};
+showQuiz();
+slcp('#statsCalc').click();slcp('#linearSolve').click();slcp('#drawLine').click();slcp('#probCalc').click();
+
+</script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});</script></body></html>
